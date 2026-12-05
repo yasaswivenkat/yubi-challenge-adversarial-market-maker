@@ -1,0 +1,42 @@
+[project]
+name = "yubi-challenge-adversarial-market-maker"
+version = "0.1.0"
+description = "Adversarial Market-Making Agent with fixed-point L3 LOB, VPIN/markout toxicity defense, hard risk invariants, and head-to-head tournament simulator."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.1.0",
+    "pandas>=2.2.0",
+    "plotly>=5.24.0",
+    "rich>=13.9.0",
+    "streamlit>=1.42.0",
+]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.120.0",
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+]
+
+[project.scripts]
+mm-run = "adversarial_mm.cli:main"
+mm-bench = "adversarial_mm.cli:bench_main"
+
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/adversarial_mm"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --tb=short"
+
+[tool.ruff]
+line-length = 115
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
